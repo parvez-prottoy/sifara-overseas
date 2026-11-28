@@ -329,7 +329,7 @@ These questions are intentionally left open rather than silently assumed.
 | D-09 | Deletion policy | **SELECTED FOR CLIENT REVIEW — Option A: Controlled deletion with financial reversal.** Only Super Admin may delete draft/unposted operational records when deletion is appropriate. Posted financial documents must never be hard-deleted, including by Super Admin; corrections must use void/reversal/credit/debit note workflows as applicable. Every deletion, void, and reversal must be audit logged. This selection is not final until the client confirms it. |
 | D-10 | Hajj installments | **SELECTED FOR CLIENT REVIEW — Option C: Hybrid installment collection.** Each Hajj registration/package has a predefined installment schedule with installment amounts and due dates. Payments can be allocated to scheduled installments, and additional/unscheduled payments are also supported, including partial and advance payments. Preserve payment allocation history and calculate outstanding balances from the schedule and allocations. This selection is not final until the client confirms it. |
 | D-11 | Opening balances | **SELECTED FOR CLIENT REVIEW — Option A: Import all verified opening balances.** At the approved go-live cut-off date, import verified Agent, Vendor, Cash, and Bank opening balances. Record opening balances through appropriate opening journal entries and retain supporting reconciliation evidence. Validate that sub-ledger totals reconcile to the corresponding general ledger control accounts before go-live. This selection is not final until the client confirms it. |
-| D-12 | Audit retention | Proposal says delete audit logs older than two months. Confirm whether financial/security audit events require longer retention. |
+| D-12 | Audit retention | **SELECTED FOR CLIENT REVIEW — Option B: Different retention policy.** Routine activity logs are retained for two months. Financial and security audit logs are retained longer under a separately approved retention policy, taking applicable legal, regulatory, contractual, and business requirements into account. Financial transaction history and posted accounting records must never be removed by audit-log cleanup. The exact longer retention periods must be confirmed before implementation. This selection is not final until the client confirms it. |
 
 ## 10. TASK 008 acceptance checklist
 
@@ -354,7 +354,7 @@ These questions are intentionally left open rather than silently assumed.
 - [ ] Obtain client confirmation for D-09 (selected Option A — controlled deletion of draft/unposted operational records by Super Admin; no hard-delete of posted financial records; audit-logged reversal/correction).
 - [ ] Obtain client confirmation for D-10 (selected Option C — predefined Hajj installment schedule plus additional/unscheduled, partial, and advance payments).
 - [ ] Obtain client confirmation for D-11 (selected Option A — import verified Agent, Vendor, Cash and Bank opening balances with opening journal entries and reconciliation evidence).
-- [ ] Obtain business approval for D-12.
+- [ ] Obtain client confirmation for D-12 (selected Option B — routine activity logs retained for two months; financial/security audit logs retained longer under an approved policy; financial history excluded from cleanup).
 - [ ] After approval, proceed to TASK 009 (Prisma schema implementation).
 
 ## 11. Next task boundary

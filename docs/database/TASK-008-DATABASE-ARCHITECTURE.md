@@ -319,7 +319,7 @@ These questions are intentionally left open rather than silently assumed.
 | ID | Decision | Proposed default for review |
 |---|---|---|
 | D-01 | Can one invoice include multiple passengers? | **APPROVED — Option A:** exactly one passenger per invoice. A passenger may have many invoices. If an agent is selected, the agent is the bill-to party/debtor; otherwise the passenger is the bill-to party. A payment may settle multiple invoices through separate allocation rows, subject to payer matching and allocation limits. |
-| D-02 | Who is legally billed when an agent is selected? | Invoice has one passenger and optional bill-to agent; the selected agent is the debtor. |
+| D-02 | Who is billed when an agent is selected? | **APPROVED — Option A:** the agent is the bill-to party and debtor; the passenger is the service beneficiary. The invoice appears in the agent's due ledger, agent payments settle that agent's allocated invoices, and the passenger's service history links to the invoice. |
 | D-03 | Can agents pay a lump sum against invoices for different passengers? | Yes, if all selected invoices are billed to that agent; allocation rows identify each invoice. |
 | D-04 | Currency support | Confirm BDT-only or multi-currency. Do not implement FX conversion without approved rates and gain/loss rules. |
 | D-05 | Ticket PNR and passenger count | Allow multiple passenger ticket records under the same PNR. Confirm if one booking-level PNR record is also required. |
@@ -344,7 +344,8 @@ These questions are intentionally left open rather than silently assumed.
 - [x] Keep the work on a separate Git branch.
 - [x] Do not edit Prisma schema, create migrations, or write to Neon.
 - [x] Obtain business approval for D-01 (Option A — one passenger per invoice).
-- [ ] Obtain business approval for decisions D-02 through D-12.
+- [x] Obtain business approval for D-02 (Option A — agent is bill-to party/debtor; passenger is beneficiary).
+- [ ] Obtain business approval for decisions D-03 through D-12.
 - [ ] After approval, proceed to TASK 009 (Prisma schema implementation).
 
 ## 11. Next task boundary

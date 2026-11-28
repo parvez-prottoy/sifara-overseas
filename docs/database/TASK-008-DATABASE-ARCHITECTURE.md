@@ -327,7 +327,7 @@ These questions are intentionally left open rather than silently assumed.
 | D-07 | Refund and re-issue accounting | **APPROVED — Option A: Proper Accounting Reversal.** Preserve the original ticket and invoice history. A refund is recorded using a Credit Note / accounting reversal; an actual money refund has a separate refund payment record. A reissue creates a new ticket record and, where applicable, a new invoice linked to the original ticket/invoice. All actions are audit logged; posted records are not overwritten or silently deleted. |
 | D-08 | Staff and Accounts permissions | **SELECTED FOR CLIENT REVIEW — Option C: Granular Role-Based Permissions.** Configure permissions per module and action (View, Add, Edit, Delete) and separately authorize workflow actions such as visa-step updates, medical approval, ticket-status changes, and payment recording. Super Admin manages user/role permissions. This selection is not final until the client confirms it. |
 | D-09 | Deletion policy | **SELECTED FOR CLIENT REVIEW — Option A: Controlled deletion with financial reversal.** Only Super Admin may delete draft/unposted operational records when deletion is appropriate. Posted financial documents must never be hard-deleted, including by Super Admin; corrections must use void/reversal/credit/debit note workflows as applicable. Every deletion, void, and reversal must be audit logged. This selection is not final until the client confirms it. |
-| D-10 | Hajj installments | Confirm whether installment amounts are pre-scheduled or entered as ad-hoc receipts only. |
+| D-10 | Hajj installments | **SELECTED FOR CLIENT REVIEW — Option C: Hybrid installment collection.** Each Hajj registration/package has a predefined installment schedule with installment amounts and due dates. Payments can be allocated to scheduled installments, and additional/unscheduled payments are also supported, including partial and advance payments. Preserve payment allocation history and calculate outstanding balances from the schedule and allocations. This selection is not final until the client confirms it. |
 | D-11 | Opening balances | Confirm whether existing agent/vendor/cash/bank balances must be imported at go-live. |
 | D-12 | Audit retention | Proposal says delete audit logs older than two months. Confirm whether financial/security audit events require longer retention. |
 
@@ -352,7 +352,8 @@ These questions are intentionally left open rather than silently assumed.
 - [x] Obtain business approval for D-07 (Option A — Credit Note/reversal, separate refund payment record, and linked new ticket/invoice for reissue).
 - [ ] Obtain client confirmation for D-08 (selected Option C — granular module/action and workflow permissions).
 - [ ] Obtain client confirmation for D-09 (selected Option A — controlled deletion of draft/unposted operational records by Super Admin; no hard-delete of posted financial records; audit-logged reversal/correction).
-- [ ] Obtain business approval for decisions D-10 through D-12.
+- [ ] Obtain client confirmation for D-10 (selected Option C — predefined Hajj installment schedule plus additional/unscheduled, partial, and advance payments).
+- [ ] Obtain business approval for decisions D-11 through D-12.
 - [ ] After approval, proceed to TASK 009 (Prisma schema implementation).
 
 ## 11. Next task boundary

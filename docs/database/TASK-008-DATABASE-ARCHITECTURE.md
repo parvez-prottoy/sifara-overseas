@@ -321,7 +321,7 @@ These questions are intentionally left open rather than silently assumed.
 | D-01 | Can one invoice include multiple passengers? | **APPROVED — Option A:** exactly one passenger per invoice. A passenger may have many invoices. If an agent is selected, the agent is the bill-to party/debtor; otherwise the passenger is the bill-to party. A payment may settle multiple invoices through separate allocation rows, subject to payer matching and allocation limits. |
 | D-02 | Who is billed when an agent is selected? | **APPROVED — Option A:** the agent is the bill-to party and debtor; the passenger is the service beneficiary. The invoice appears in the agent's due ledger, agent payments settle that agent's allocated invoices, and the passenger's service history links to the invoice. |
 | D-03 | Can agents pay a lump sum against invoices for different passengers? | **APPROVED — Option A:** one agent payment may be allocated across multiple invoices for different passengers, provided every selected invoice is billed to that same agent. Each allocation identifies its invoice; allocation totals must not exceed the payment amount or each invoice's outstanding balance. |
-| D-04 | Currency support | Confirm BDT-only or multi-currency. Do not implement FX conversion without approved rates and gain/loss rules. |
+| D-04 | Currency support | **APPROVED — Option A: BDT only.** All invoices, payments, vendor bills, expenses, account balances, and accounting reports use Bangladeshi Taka (BDT). No foreign-currency transaction storage, exchange-rate conversion, or FX gain/loss accounting is included in the initial system. Any future multi-currency expansion requires a separately approved change. |
 | D-05 | Ticket PNR and passenger count | Allow multiple passenger ticket records under the same PNR. Confirm if one booking-level PNR record is also required. |
 | D-06 | Ticket/vendor cost entry | Vendor bill item is the financial source of truth; ticket screen displays linked cost. |
 | D-07 | Refund and re-issue accounting | Confirm whether refund is a credit note/reversal and whether re-issue is a new invoice linked to the original. |
@@ -346,7 +346,8 @@ These questions are intentionally left open rather than silently assumed.
 - [x] Obtain business approval for D-01 (Option A — one passenger per invoice).
 - [x] Obtain business approval for D-02 (Option A — agent is bill-to party/debtor; passenger is beneficiary).
 - [x] Obtain business approval for D-03 (Option A — one agent payment can be allocated across multiple invoices billed to that same agent).
-- [ ] Obtain business approval for decisions D-04 through D-12.
+- [x] Obtain business approval for D-04 (Option A — BDT only; no initial FX conversion).
+- [ ] Obtain business approval for decisions D-05 through D-12.
 - [ ] After approval, proceed to TASK 009 (Prisma schema implementation).
 
 ## 11. Next task boundary

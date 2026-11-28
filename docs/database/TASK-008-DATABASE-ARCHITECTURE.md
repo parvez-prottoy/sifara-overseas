@@ -323,7 +323,7 @@ These questions are intentionally left open rather than silently assumed.
 | D-03 | Can agents pay a lump sum against invoices for different passengers? | **APPROVED — Option A:** one agent payment may be allocated across multiple invoices for different passengers, provided every selected invoice is billed to that same agent. Each allocation identifies its invoice; allocation totals must not exceed the payment amount or each invoice's outstanding balance. |
 | D-04 | Currency support | **APPROVED — Option A: BDT only.** All invoices, payments, vendor bills, expenses, account balances, and accounting reports use Bangladeshi Taka (BDT). No foreign-currency transaction storage, exchange-rate conversion, or FX gain/loss accounting is included in the initial system. Any future multi-currency expansion requires a separately approved change. |
 | D-05 | Ticket PNR and passenger count | **APPROVED — Option A:** one PNR booking may contain multiple passengers. Each passenger has an individual ticket record, passenger link, ticket number/details where applicable, and independent ticket status. The shared PNR/booking record is the parent of those passenger ticket records. |
-| D-06 | Ticket/vendor cost entry | Vendor bill item is the financial source of truth; ticket screen displays linked cost. |
+| D-06 | Ticket/vendor cost entry | **APPROVED — Option A:** the Vendor Bill is the source of truth for ticket purchase cost. The ticket module displays the linked vendor bill/item cost and must not create a duplicate accounting posting for the same cost. |
 | D-07 | Refund and re-issue accounting | Confirm whether refund is a credit note/reversal and whether re-issue is a new invoice linked to the original. |
 | D-08 | Staff permissions | Proposal says View/Add for staff/accounts roles, but workflow screens also need status updates. Confirm which status updates are allowed without general Edit permission. |
 | D-09 | Deletion policy | Super Admin may delete operational mistakes, but posted financial records should be reversed/voided, not hard-deleted. Confirm. |
@@ -348,7 +348,8 @@ These questions are intentionally left open rather than silently assumed.
 - [x] Obtain business approval for D-03 (Option A — one agent payment can be allocated across multiple invoices billed to that same agent).
 - [x] Obtain business approval for D-04 (Option A — BDT only; no initial FX conversion).
 - [x] Obtain business approval for D-05 (Option A — one PNR booking can contain multiple passengers, each with an individual ticket record).
-- [ ] Obtain business approval for decisions D-06 through D-12.
+- [x] Obtain business approval for D-06 (Option A — Vendor Bill is the source of truth for ticket purchase cost; no duplicate posting).
+- [ ] Obtain business approval for decisions D-07 through D-12.
 - [ ] After approval, proceed to TASK 009 (Prisma schema implementation).
 
 ## 11. Next task boundary

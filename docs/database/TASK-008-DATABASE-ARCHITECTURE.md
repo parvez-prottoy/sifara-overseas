@@ -325,7 +325,7 @@ These questions are intentionally left open rather than silently assumed.
 | D-05 | Ticket PNR and passenger count | **APPROVED — Option A:** one PNR booking may contain multiple passengers. Each passenger has an individual ticket record, passenger link, ticket number/details where applicable, and independent ticket status. The shared PNR/booking record is the parent of those passenger ticket records. |
 | D-06 | Ticket/vendor cost entry | **APPROVED — Option A:** the Vendor Bill is the source of truth for ticket purchase cost. The ticket module displays the linked vendor bill/item cost and must not create a duplicate accounting posting for the same cost. |
 | D-07 | Refund and re-issue accounting | **APPROVED — Option A: Proper Accounting Reversal.** Preserve the original ticket and invoice history. A refund is recorded using a Credit Note / accounting reversal; an actual money refund has a separate refund payment record. A reissue creates a new ticket record and, where applicable, a new invoice linked to the original ticket/invoice. All actions are audit logged; posted records are not overwritten or silently deleted. |
-| D-08 | Staff permissions | Proposal says View/Add for staff/accounts roles, but workflow screens also need status updates. Confirm which status updates are allowed without general Edit permission. |
+| D-08 | Staff and Accounts permissions | **SELECTED FOR CLIENT REVIEW — Option C: Granular Role-Based Permissions.** Configure permissions per module and action (View, Add, Edit, Delete) and separately authorize workflow actions such as visa-step updates, medical approval, ticket-status changes, and payment recording. Super Admin manages user/role permissions. This selection is not final until the client confirms it. |
 | D-09 | Deletion policy | Super Admin may delete operational mistakes, but posted financial records should be reversed/voided, not hard-deleted. Confirm. |
 | D-10 | Hajj installments | Confirm whether installment amounts are pre-scheduled or entered as ad-hoc receipts only. |
 | D-11 | Opening balances | Confirm whether existing agent/vendor/cash/bank balances must be imported at go-live. |
@@ -350,7 +350,8 @@ These questions are intentionally left open rather than silently assumed.
 - [x] Obtain business approval for D-05 (Option A — one PNR booking can contain multiple passengers, each with an individual ticket record).
 - [x] Obtain business approval for D-06 (Option A — Vendor Bill is the source of truth for ticket purchase cost; no duplicate posting).
 - [x] Obtain business approval for D-07 (Option A — Credit Note/reversal, separate refund payment record, and linked new ticket/invoice for reissue).
-- [ ] Obtain business approval for decisions D-08 through D-12.
+- [ ] Obtain client confirmation for D-08 (selected Option C — granular module/action and workflow permissions).
+- [ ] Obtain business approval for decisions D-09 through D-12.
 - [ ] After approval, proceed to TASK 009 (Prisma schema implementation).
 
 ## 11. Next task boundary

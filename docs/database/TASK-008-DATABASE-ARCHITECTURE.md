@@ -340,25 +340,17 @@ These questions are intentionally left open rather than silently assumed.
 - [x] Define multi-invoice and vendor-payment allocation flows.
 - [x] Define file metadata vs. R2 object storage responsibility.
 - [x] Document integrity, authorization, and audit rules.
-- [x] Record unresolved business decisions explicitly.
+- [x] Record all twelve Project Owner decisions (D-01 through D-12) as the current implementation baseline.
 - [x] Keep the work on a separate Git branch.
-- [x] Do not edit Prisma schema, create migrations, or write to Neon.
-- [x] Obtain business approval for D-01 (Option A — one passenger per invoice).
-- [x] Obtain business approval for D-02 (Option A — agent is bill-to party/debtor; passenger is beneficiary).
-- [x] Obtain business approval for D-03 (Option A — one agent payment can be allocated across multiple invoices billed to that same agent).
-- [x] Obtain business approval for D-04 (Option A — BDT only; no initial FX conversion).
-- [x] Obtain business approval for D-05 (Option A — one PNR booking can contain multiple passengers, each with an individual ticket record).
-- [x] Obtain business approval for D-06 (Option A — Vendor Bill is the source of truth for ticket purchase cost; no duplicate posting).
-- [x] Obtain business approval for D-07 (Option A — Credit Note/reversal, separate refund payment record, and linked new ticket/invoice for reissue).
-- [ ] Obtain client confirmation for D-08 (selected Option C — granular module/action and workflow permissions).
-- [ ] Obtain client confirmation for D-09 (selected Option A — controlled deletion of draft/unposted operational records by Super Admin; no hard-delete of posted financial records; audit-logged reversal/correction).
-- [ ] Obtain client confirmation for D-10 (selected Option C — predefined Hajj installment schedule plus additional/unscheduled, partial, and advance payments).
-- [ ] Obtain client confirmation for D-11 (selected Option A — import verified Agent, Vendor, Cash and Bank opening balances with opening journal entries and reconciliation evidence).
-- [ ] Obtain client confirmation for D-12 (selected Option B — routine activity logs retained for two months; financial/security audit logs retained longer under an approved policy; financial history excluded from cleanup).
-- [ ] After approval, proceed to TASK 009 (Prisma schema implementation).
+- [x] Do not write production data or run an unreviewed migration against Neon.
+- [ ] Implement the baseline in TASK 009 and subsequent small, independently tested tasks.
+- [ ] Collect client feedback in parallel with development; client review is not a blocker for continuing implementation.
+- [ ] Apply any later client-requested changes through controlled, reviewed code/schema changes and migrations, preserving existing data and audit history.
 
-## 11. Next task boundary
+## 11. Implementation decision and next task boundary
 
-TASK 009 may translate this approved logical design into Prisma 7 models and validation rules. It must not run a migration against Neon until the schema has been reviewed and the direct non-pooler DIRECT_URL configuration has been corrected and verified.
+Development may proceed now using the Project Owner's selected D-01 through D-12 options as the working baseline. These selections are implementation decisions for the current build, not a claim that the client has formally signed off. Client review and feedback can continue in parallel.
+
+**Next: TASK 009 — Prisma 7 Core Schema Design & Implementation.** Break it into small tasks: first map and model the core entities and relationships, then validate/generate the Prisma Client, review the schema, and test against a safe development database. Do not run a production migration or modify live business data without a reviewed migration plan, a verified direct non-pooler DIRECT_URL, and an explicit go-live approval.
 
 **End of TASK 008 design draft.**
